@@ -1,6 +1,6 @@
 # KidsStar – Installation und Betrieb
 
-Geprüft mit **Yuvomi 2.86.0** (offizielles Release, Commit `9ae0bdc`) und Node 26 lokal. CI testet Node 22 und 24; das Container-Image nutzt Node 24.
+Geprüft mit **Yuvomi 2.86.0** (Commit `9ae0bdc`) und **2.98.0** (Commit `1207e54`), jeweils offizielles Release, und Node 26 lokal. CI testet Node 22 und 24; das Container-Image nutzt Node 24.
 
 > **Wichtig:** Yuvomis Modulinstallation (Einstellungen → Module → Eigenes Modul hinzufügen) kopiert nur den Ordner `module/`. Den KidsStar-**Dienst** (Sidecar) stellt sie **nicht** bereit. Ohne den Dienst zeigt die Seite „KidsStar-Dienst nicht erreichbar“. Beide Teile gehören zusammen.
 

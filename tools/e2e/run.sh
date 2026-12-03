@@ -1,6 +1,7 @@
 #!/bin/sh
 # Abnahmelauf gegen ein echtes Yuvomi. Aufruf aus dem Repository:
 #   YUVOMI_DIR=~/src/yuvomi sh tools/e2e/run.sh
+# YUVOMI_DIR braucht node_modules und bei neueren Versionen (geprüft: 2.98.0) eine gebaute Web-App: npm ci && npm run build.
 # Startet Yuvomi (Port 3201) mit frischer Datenbank und KidsStar im Modulordner,
 # davor den KidsStar-Dienst (Port 3200) als Eingang, und spielt alle Phasen durch.
 set -e

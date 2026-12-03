@@ -1,8 +1,8 @@
 # Changelog
 
-## 1.0.0 – unveröffentlicht
+## 1.0.0 – 2026-12-03
 
-Erste Version, geprüft mit Yuvomi 2.86.0.
+Erste Version, geprüft mit Yuvomi 2.86.0 und 2.98.0.
 
 * Aktionen mit Vorlagen, Wochentagen, Häufigkeit pro Tag und optionaler Elternbestätigung.
 * Sterne-Journal mit Gutschrift, Bonus, Korrektur, Reservierung, Einlösung, Freigabe und Rücknahme; kein negativer verfügbarer Stand.

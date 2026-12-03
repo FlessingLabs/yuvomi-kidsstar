@@ -28,6 +28,8 @@ Yuvomi 2.86.0 aus dem Quellstand gestartet (`node server/index.js`, eigene Daten
 
 Dabei gefunden und behoben: Ein Token mit Scopes erreicht `/api/v1/auth/me` nicht (Yuvomi sperrt `/auth` dafür). Die Prüfung „Modul an?“ fürs Tablet wurde deshalb auf Yuvomis Scope-Prüfung umgestellt (siehe ARCHITEKTUR.md); der nachgebaute Yuvomi der Unit-Tests verhält sich jetzt ebenso.
 
+**Nachtest 3. Dezember 2026 gegen Yuvomi 2.98.0** (Commit `1207e54`, offizielles Release): derselbe Abnahmelauf, alle Phasen ohne Änderung an KidsStar bestanden. Ein neueres Yuvomi braucht aus dem Quellstand vorher `npm ci && npm run build`.
+
 ## Im Browser geprüft (Chrome, Yuvomi 2.86.0 lokal)
 
 * Elternansicht im **Dunkelmodus**: Übersicht (Kinderkarten, Posteingang), Aktionen (Liste, Dialog mit Vorlagen, Symbolen, Wochentagen, Kinderwahl, Esc schließt), Tablet-Reiter (Adresse, Kopplung, Kopplungscode-Dialog, Bildkacheln). Keine Konsolenfehler.

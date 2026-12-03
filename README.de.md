@@ -30,7 +30,7 @@ Kinder sammeln mit Alltagsaktionen Sterne und lösen sie im Sterneshop für Wün
 Ausführlich: **[docs/BETRIEB.md](docs/BETRIEB.md)** (Installation, Proxy, Aktivierung, Update, Deaktivierung, Flurtablet, Sicherung und Wiederherstellung).
 Architektur und Abgrenzung zu Yuvomis eigenen Belohnungen: **[docs/ARCHITEKTUR.md](docs/ARCHITEKTUR.md)**. Tests und Einschränkungen: **[docs/TESTS.md](docs/TESTS.md)**.
 
-Geprüft mit **Yuvomi 2.86.0**.
+Geprüft mit **Yuvomi 2.86.0 und 2.98.0**.
 
 ## Entwicklung
 
