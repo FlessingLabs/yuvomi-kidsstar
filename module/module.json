@@ -2,7 +2,7 @@
   "manifestVersion": 1,
   "id": "kidsstar",
   "name": "KidsStar",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Kinder sammeln mit Alltagsaufgaben Sterne und lösen sie im Sterneshop ein. Braucht den KidsStar-Dienst (Sidecar) auf derselben Adresse.",
   "entry": "index.js",
   "style": "style.css",

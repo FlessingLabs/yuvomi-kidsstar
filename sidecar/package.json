@@ -1,6 +1,6 @@
 {
   "name": "yuvomi-kidsstar-sidecar",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Star ledger service for the Yuvomi KidsStar module",
   "license": "MIT",
   "private": true,

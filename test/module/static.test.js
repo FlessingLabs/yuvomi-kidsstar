@@ -6,7 +6,7 @@ import path from 'node:path';
 
 const dir = new URL('../../module/', import.meta.url).pathname;
 const read = (f) => fs.readFileSync(path.join(dir, f), 'utf8');
-const jsFiles = ['index.js', 'settings.js', 'widget.js', 'lib/api.js', 'lib/kidsstar.js', 'lib/image.js'];
+const jsFiles = ['index.js', 'settings.js', 'widget.js', 'lib/api.js', 'lib/kidsstar.js', 'lib/image.js', 'lib/yuvomi-ui.js'];
 const tabletFiles = ['../sidecar/public/tablet/app.js', '../sidecar/public/tablet/index.html', '../sidecar/public/tablet/app.css'];
 
 test('Manifest entspricht MODULES.md', () => {
@@ -74,6 +74,21 @@ test('Sprachdateien: Deutsch und Englisch vollstaendig und gleich', () => {
   for (const k of Object.keys(de)) {
     const ph = (s) => [...s.matchAll(/\{\{(\w+)\}\}/g)].map((m) => m[1]).sort().join();
     assert.equal(ph(en[k]), ph(de[k]), k);
+  }
+});
+
+// Seit Yuvomi 2.88 liegt alles andere im Buendel; ein Import davon laesst das Modul nicht laden.
+const STABLE_IMPORTS = new Set(['/api.js', '/i18n.js', '/utils/html.js']);
+
+test('Module importieren von Yuvomi nur /api.js, /i18n.js und /utils/html.js', () => {
+  const files = fs.readdirSync(dir, { recursive: true }).filter((f) => f.endsWith('.js'));
+  assert.deepEqual(files.filter((f) => !jsFiles.includes(f)), [], 'jede JS-Datei steht in jsFiles');
+  for (const f of files) {
+    for (const [, staticSpec, dynamicSpec] of read(f).matchAll(/^\s*(?:import\s*(?:[\w$*{}\s,]+\bfrom\s*)?|export\s+[\w$*{}\s,]+\bfrom\s*)['"]([^'"]+)['"]|\bimport\s*\(\s*['"]([^'"]+)['"]/gm)) {
+      const spec = staticSpec ?? dynamicSpec;
+      if (spec.startsWith('./') || spec.startsWith('../')) continue;
+      assert.ok(STABLE_IMPORTS.has(spec), `${f}: import ${spec}`);
+    }
   }
 });
 

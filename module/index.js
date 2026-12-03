@@ -13,14 +13,13 @@
 
 import { t, getFormatLocale } from '/i18n.js';
 import { esc } from '/utils/html.js';
-import { renderPageHeader, renderPageTitle, renderPageActions, renderPageBody, renderPageSection } from '/utils/page-layout.js';
-import { showToast } from '/utils/toast-show.js';
 import { createClient, requestId, BASE } from './lib/api.js';
 import {
   ACTION_TEMPLATES, ACTION_ICONS, REWARD_ICONS, CODE_SYMBOLS, CODE_LENGTH, PROFILE_SYMBOLS, PROFILE_COLORS,
   ALL_DAYS, WEEKDAYS, starRow, progress, defaultLook, sameCode,
 } from './lib/kidsstar.js';
 import { shrinkImage } from './lib/image.js';
+import { pageMarkup, showToast } from './lib/yuvomi-ui.js';
 
 const ID = 'kidsstar';
 const tr = (key, params) => t(`extensions.${ID}.${key}`, params);
@@ -59,12 +58,13 @@ export async function render(container, { signal } = {}) {
 
   container.replaceChildren();
   container.insertAdjacentHTML('beforeend',
-    renderPageHeader({
+    pageMarkup({
       wrap: true,
-      title: renderPageTitle(esc(tr('title'))),
-      actions: renderPageActions('<div class="ks-tabs" role="tablist" data-ks="tabs"></div>'),
-    })
-    + renderPageBody({ className: 'ks', content: renderPageSection({ content: '<div data-ks="main" aria-busy="true"></div>' }) }));
+      title: tr('title'),
+      actions: '<div class="ks-tabs" role="tablist" data-ks="tabs"></div>',
+      bodyClass: 'ks',
+      content: '<div data-ks="main" aria-busy="true"></div>',
+    }));
   const main = container.querySelector('[data-ks="main"]');
   const tabs = container.querySelector('[data-ks="tabs"]');
 

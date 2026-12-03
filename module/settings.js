@@ -8,8 +8,8 @@
  */
 import { t } from '/i18n.js';
 import { esc } from '/utils/html.js';
-import { showToast } from '/utils/toast-show.js';
 import { createClient } from './lib/api.js';
+import { showToast } from './lib/yuvomi-ui.js';
 import { errorText } from './index.js';
 
 const ID = 'kidsstar';

@@ -30,6 +30,8 @@ Dabei gefunden und behoben: Ein Token mit Scopes erreicht `/api/v1/auth/me` nich
 
 **Nachtest 3. Dezember 2026 gegen Yuvomi 2.98.0** (Commit `1207e54`, offizielles Release): derselbe Abnahmelauf, alle Phasen ohne Änderung an KidsStar bestanden. Ein neueres Yuvomi braucht aus dem Quellstand vorher `npm ci && npm run build`.
 
+**Im Browser gegen 2.98.0 (1.0.1):** Der Abnahmelauf lädt die Moduldateien nur über die Asset-Route und hat deshalb nicht bemerkt, dass 1.0.0 in Yuvomi ab 2.88 nicht lädt: `/utils/page-layout.js` und `/utils/toast-show.js` gibt es dort nicht mehr (Yuvomi bündelt seine Web-App, Module dürfen nur `/api.js`, `/i18n.js`, `/utils/html.js` importieren). Behoben in 1.0.1; danach in Chrome geprüft: Seite, Einstellungsblatt und Widget laden ohne Konsolenfehler, Toasts erscheinen über `window.yuvomi.showToast`. `test/module/static.test.js` lässt seitdem keinen anderen Yuvomi-Import mehr zu.
+
 ## Im Browser geprüft (Chrome, Yuvomi 2.86.0 lokal)
 
 * Elternansicht im **Dunkelmodus**: Übersicht (Kinderkarten, Posteingang), Aktionen (Liste, Dialog mit Vorlagen, Symbolen, Wochentagen, Kinderwahl, Esc schließt), Tablet-Reiter (Adresse, Kopplung, Kopplungscode-Dialog, Bildkacheln). Keine Konsolenfehler.
