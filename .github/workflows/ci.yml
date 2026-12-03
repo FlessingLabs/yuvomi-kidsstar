@@ -45,8 +45,8 @@ jobs:
             type=raw,value=latest,enable={{is_default_branch}}
             type=semver,pattern={{version}}
             type=semver,pattern={{major}}.{{minor}}
-            type=sha
-      - uses: docker/build-push-action@v6
+      - id: build
+        uses: docker/build-push-action@v6
         with:
           context: sidecar
           platforms: linux/amd64,linux/arm64
@@ -57,7 +57,7 @@ jobs:
       # Dateien im Image (z. B. public/tablet) ab, die die Tests nicht sehen.
       - name: Smoke test image
         run: |
-          docker run -d --name ks -p 18080:8080 -e PROXY_YUVOMI=false ghcr.io/flessinglabs/yuvomi-kidsstar:sha-${GITHUB_SHA::7}
+          docker run -d --name ks -p 18080:8080 -e PROXY_YUVOMI=false ghcr.io/flessinglabs/yuvomi-kidsstar@${{ steps.build.outputs.digest }}
           for i in $(seq 1 30); do curl -sf http://127.0.0.1:18080/api/extensions/kidsstar/health && break; sleep 1; done
           curl -sf http://127.0.0.1:18080/api/extensions/kidsstar/tablet/ | grep -q app.js
           docker logs ks
